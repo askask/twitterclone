@@ -8,11 +8,14 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import static org.springframework.security.config.Customizer.withDefaults;
+
 @Configuration
 @EnableMethodSecurity
 public class Config implements WebMvcConfigurer {
     @Bean
     public SecurityFilterChain web(final HttpSecurity http) throws Exception {
+        http.cors(withDefaults());
         http
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers("/post/timeline/**").permitAll()
