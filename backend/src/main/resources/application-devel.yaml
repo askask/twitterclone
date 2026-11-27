@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: twitterclone
+  datasource:
+    url: jdbc:postgresql://localhost:5435/twitterclone?currentSchema=twitterclone
+    driver-class-name: org.postgresql.Driver
+    username: tc
+    password: tc123
+  security:
+    oauth2:
+      client:
+        provider:
+          oidc:
+            issuer-uri: http://localhost:8005/realms/twitterclone
+        registration:
+          oidc:
+            client-id: tc-backend
+            client-secret: bqAYFn393y9kYRi5UibxErwR35wmaavMw5PatyJWzhFoUVkv19xYvLUWL621KqncUZKlW5zkUjIROgIrW0bN2S

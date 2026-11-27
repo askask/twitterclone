@@ -1,9 +1,22 @@
 services:
+  tc-frontend:
+    container_name: tc-frontend
+    build:
+      dockerfile: docker/frontend/Dockerfile
+      context: .
+      args:
+        ENVIRONMENT: development
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      - tc-keycloak
   tc-backend:
     container_name: tc-backend
     build:
       dockerfile: ../docker/backend/Dockerfile
       context: backend
+    environment:
+      SPRING_PROFILES_ACTIVE: devel
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
