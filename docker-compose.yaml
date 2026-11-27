@@ -9,6 +9,14 @@ services:
       - "127.0.0.1:5435:5432"
     volumes:
       - tc-db-data:/var/lib/postgresql
+  tc-keycloak:
+    container_name: tc-keycloak
+    build: docker/keycloak
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "127.0.0.1:8005:8080"
 
 volumes:
   tc-db-data:
