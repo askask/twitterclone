@@ -1,0 +1,14 @@
+services:
+  tc-db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: twitterclone
+      POSTGRES_USER: tc
+      POSTGRES_PASSWORD: tc123
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - tc-db-data:/var/lib/postgresql
+
+volumes:
+  tc-db-data:

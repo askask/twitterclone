@@ -1,3 +1,8 @@
 spring:
   application:
     name: twitterclone
+  datasource:
+    url: jdbc:postgresql://localhost:5435/twitterclone/currentSchema=twitterclone
+    driver-class-name: org.postgresql.Driver
+    username: tc
+    password: tc123
