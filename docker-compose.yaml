@@ -1,4 +1,14 @@
 services:
+  tc-backend:
+    container_name: tc-backend
+    build:
+      dockerfile: ../docker/backend/Dockerfile
+      context: backend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - tc-db
+      - tc-keycloak
   tc-db:
     image: postgres:18
     environment:
