@@ -14,6 +14,8 @@ public class Config {
         http
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers("/post/timeline/**").permitAll()
+                        .requestMatchers("/swagger-ui/**").permitAll()
+                        .requestMatchers("/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated()
                 );
         return http.build();
