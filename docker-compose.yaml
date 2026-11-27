@@ -16,7 +16,13 @@ services:
       dockerfile: ../docker/backend/Dockerfile
       context: backend
     environment:
-      SPRING_PROFILES_ACTIVE: devel
+      SPRING_PROFILES_ACTIVE: docker
+      DB_URL: postgresql://tc-db:5432/twitterclone?currentSchema=twitterclone
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      OIDC_ISSUER_URI: http://tc-keycloak:8080/realms/twitterclone
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
@@ -26,15 +32,18 @@ services:
     image: postgres:18
     environment:
       POSTGRES_DB: twitterclone
-      POSTGRES_USER: tc
-      POSTGRES_PASSWORD: tc123
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "127.0.0.1:5435:5432"
     volumes:
       - tc-db-data:/var/lib/postgresql
   tc-keycloak:
     container_name: tc-keycloak
-    build: docker/keycloak
+    build:
+      context: docker/keycloak
+      args:
+        OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin
