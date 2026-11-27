@@ -3,16 +3,19 @@ import { provideRouter } from '@angular/router';
 import { Subject } from 'rxjs';
 import { PostControllerService, PostView } from '../api';
 import { App } from './app';
+import { AuthService } from './auth/auth.service';
 
 describe('App', () => {
   let latestPosts: Subject<PostView[]>;
   let olderPosts: Subject<PostView[]>;
   let getPostsBeforeId: ReturnType<typeof vi.fn>;
+  let login: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
     latestPosts = new Subject<PostView[]>();
     olderPosts = new Subject<PostView[]>();
     getPostsBeforeId = vi.fn(() => olderPosts.asObservable());
+    login = vi.fn();
 
     await TestBed.configureTestingModule({
       imports: [App],
@@ -25,6 +28,7 @@ describe('App', () => {
             getPostsBeforeId,
           },
         },
+        { provide: AuthService, useValue: { login } },
       ],
     })
       .compileComponents();
@@ -103,5 +107,15 @@ describe('App', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Third post');
     expect(element.textContent).not.toContain('Loading posts...');
+  });
+
+  it('should log in when the login button is clicked', () => {
+    const fixture = createFixture();
+    const loginButton = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('button'))
+      .find((button) => button.textContent?.includes('Login'));
+
+    loginButton?.click();
+
+    expect(login).toHaveBeenCalledOnce();
   });
 });

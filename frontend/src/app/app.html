@@ -1,6 +1,8 @@
 <main class="main w-xl max-w-full mx-auto bg-blue-50">
   <h1 class="text-5xl">🐦 "Twitter"</h1>
 
+  <button (click)="login()" class="bg-blue-400 rounded-full p-3">Login</button>
+
   @if (errorMsg()) {
     <div class="bg-red">{{ errorMsg() }}</div>
   }

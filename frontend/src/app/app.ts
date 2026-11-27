@@ -3,6 +3,7 @@ import {RouterOutlet} from '@angular/router';
 import {PostComponent} from './components/post/post.component';
 import {PostControllerService, PostView} from '../api';
 import {HttpErrorResponse} from '@angular/common/http';
+import {AuthService} from './auth/auth.service';
 
 @Component({
   imports: [RouterOutlet, PostComponent],
@@ -12,6 +13,7 @@ import {HttpErrorResponse} from '@angular/common/http';
 })
 export class App implements OnInit {
   postService = inject(PostControllerService)
+  authService = inject(AuthService)
 
   protected posts: PostView[] = [];
   protected loading = signal(true);
@@ -53,5 +55,9 @@ export class App implements OnInit {
         },
       })
     }
+  }
+
+  login(): void {
+    this.authService.login();
   }
 }
