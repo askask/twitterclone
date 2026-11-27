@@ -7,10 +7,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -33,5 +32,11 @@ public class PostController {
     @ApiResponse(responseCode = "200", content = {@Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = PostView.class)))})
     public List<PostView> getPostsBeforeId(@PathVariable @NotNull Long id) {
         return postService.getPostsBeforeId(id);
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @PostMapping
+    public void createPost(@RequestBody String text, @AuthenticationPrincipal @NotNull Jwt principal) {
+        postService.createPost(text, principal);
     }
 }
